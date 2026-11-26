@@ -22,4 +22,5 @@
 !/bot/src/*.ts
 !/bot/src/prompt.json
 !/docs/*.md
+!/docs/images/*.png
 !/.github/workflows/*.yml

@@ -28,16 +28,7 @@ them in a vector index; notices are checked every day. When someone asks the bot
 finds the most relevant passages and a language model writes the answer from those alone, with a
 link to each source.
 
-```mermaid
-flowchart LR
-    site["web.unica.it<br/>pages, PDFs, notices"] -->|crawler, weekly + daily| pipe["Pipeline<br/>(GitHub Actions)"]
-    pipe -->|passages + vectors| vec[("Vectorize")]
-    pipe -->|sources, notices, events, tables| d1[("D1")]
-    user["Telegram"] <-->|question / answer| bot["Bot<br/>(Cloudflare Worker)"]
-    bot --> vec
-    bot --> d1
-    bot <-->|embedding, answer| ai["Workers AI<br/>bge-m3 · Gemma 4"]
-```
+<p align="center"><img src="docs/images/architecture.png" width="80%" alt="UniRAG-inf architecture: pipeline on GitHub Actions, D1 and Vectorize on Cloudflare, question and answer through Telegram"></p>
 
 Everything runs on free plans: GitHub Actions, Cloudflare (Workers, Workers AI, Vectorize, D1) and
 Telegram. The full picture, with the main choices and how privacy is handled, is in
